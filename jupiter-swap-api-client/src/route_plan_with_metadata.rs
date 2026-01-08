@@ -11,6 +11,7 @@ pub type RoutePlanWithMetadata = Vec<RoutePlanStep>;
 pub struct RoutePlanStep {
     pub swap_info: SwapInfo,
     pub percent: u8,
+    pub bps: Option<u16>,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, Default, PartialEq)]
@@ -18,7 +19,6 @@ pub struct RoutePlanStep {
 pub struct SwapInfo {
     #[serde(with = "field_as_string")]
     pub amm_key: Pubkey,
-    pub label: String,
     #[serde(with = "field_as_string")]
     pub input_mint: Pubkey,
     #[serde(with = "field_as_string")]
@@ -29,8 +29,5 @@ pub struct SwapInfo {
     /// An estimation of the output amount into the AMM
     #[serde(with = "field_as_string")]
     pub out_amount: u64,
-    #[serde(with = "field_as_string")]
-    pub fee_amount: u64,
-    #[serde(with = "field_as_string")]
-    pub fee_mint: Pubkey,
+    pub label: String,
 }
