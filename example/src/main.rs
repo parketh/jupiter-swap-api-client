@@ -22,10 +22,12 @@ pub const TEST_WALLET: Pubkey = pubkey!("2AQdpHJ2JpcEgPiATUXjQxA8QmafFegfQwSLWSp
 // Use anyhow::Result for ergonomic error handling throughout the asynchronous main function.
 async fn main() -> Result<()> {
     // Determine the Jupiter API base URL, falling back to the standard endpoint.
-    let api_base_url = env::var("API_BASE_URL").unwrap_or_else(|_| "https://quote-api.jup.ag/v6".into());
+    dotenvy::dotenv().ok();
+    let api_base_url = env::var("API_BASE_URL").unwrap_or_else(|_| "https://api.jup.ag/swap/v1".into());
+    let api_key = env::var("API_KEY").expect("API_KEY is not set");
     println!("Using Jupiter base url: {}", api_base_url);
 
-    let jupiter_swap_api_client = JupiterSwapApiClient::new(api_base_url);
+    let jupiter_swap_api_client = JupiterSwapApiClient::new(api_base_url, api_key);
 
     // --- 1. GET /quote ---
     
